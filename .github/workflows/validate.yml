@@ -1,0 +1,52 @@
+name: Validate
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Build pinned public SDK
+        run: |
+          revision=$(cat sdk.lock)
+          [[ "$revision" =~ ^[0-9a-f]{40}$ ]]
+          git init -q .sdk
+          git -C .sdk fetch --depth=1 https://github.com/gl0wa/flippercast-sdk.git "$revision"
+          git -C .sdk checkout --detach "$revision"
+          node --version
+          npm --version
+          cd .sdk
+          npm ci --ignore-scripts
+          npm run build
+      - run: node --test verify.mjs
+      - name: Pack immutable release descriptors
+        run: |
+          mkdir dist
+          for file in packages/*.fcp.json; do
+            name=$(basename "$file" .fcp.json)
+            node .sdk/bin/flippercast.js pack "$file" "dist/$name"
+            cmp "$file" "dist/$name/$(basename "$file")"
+          done
+          cp LICENSE sdk.lock dist/
+          git rev-parse HEAD > dist/apps.commit
+          cd dist
+          sha256sum */*.json LICENSE sdk.lock apps.commit | tee SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: reference-apps-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error

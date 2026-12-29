@@ -20,6 +20,7 @@ git clone https://github.com/gl0wa/flippercast-sdk .sdk
 git -C .sdk checkout --detach "$(cat sdk.lock)"
 (cd .sdk && npm ci && npm run build)
 node --test verify.mjs
+mkdir -p dist
 node .sdk/bin/flippercast.js pack packages/player.fcp.json dist/player
 ```
 
