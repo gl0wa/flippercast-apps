@@ -13,18 +13,26 @@ The JSON selects a built-in view. The [receiver](https://github.com/gl0wa/flippe
 
 ## Reproduce the CI checks
 
-Use Node 24 and Git. The SDK commit in `sdk.lock` supplies its own npm lockfile. With a built checkout the tests run offline.
+Run from the repository root with Node 24, Git, a POSIX shell and `sha256sum`. The SDK commit in `sdk.lock` supplies its own npm lockfile. With a built checkout the tests run offline.
 
 ```sh
 git clone https://github.com/gl0wa/flippercast-sdk .sdk
 git -C .sdk checkout --detach "$(cat sdk.lock)"
-(cd .sdk && npm ci && npm run build)
+(cd .sdk && npm ci --ignore-scripts && npm run build)
 node --test verify.mjs
-mkdir -p dist
-node .sdk/bin/flippercast.js pack packages/player.fcp.json dist/player
 ```
 
-[CI](https://github.com/gl0wa/flippercast-apps/actions) checks exact file membership, the SDK schema, dispatch, both modes, permission denial, incompatible runtimes, corruption and mismatched manifests. Each artifact includes packages, release descriptors, SHA-256 sums, the app and SDK commits and the MIT license. These tests establish package compatibility only. Hardware, TV keys, live sampling, playback throughput and real controller pairing need separate physical tests.
+The tests build two temporary artifacts and remove them on exit. To keep the artifact that [CI](https://github.com/gl0wa/flippercast-apps/actions) uploads, use a fresh output directory and compare it with a second build.
+
+```sh
+sh pack.sh dist
+REFERENCE_DIST=dist node --test verify.mjs
+(cd dist && sha256sum -c SHA256SUMS)
+```
+
+The tests pin the v1.0.0 package digests and check the SDK schema, dispatch, both modes, permission denial and incompatible hosts. They verify the exact artifact contents, including release descriptors, SHA-256 sums, the app and SDK commits and the MIT license. Failure cases use copies or in-memory changes so the upload stays intact.
+
+These tests establish package compatibility only. Hardware, TV keys, live sampling, playback throughput and real controller pairing need separate physical tests.
 
 ## Adapt a view
 

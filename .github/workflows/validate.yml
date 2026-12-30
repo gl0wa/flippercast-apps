@@ -32,19 +32,12 @@ jobs:
           cd .sdk
           npm ci --ignore-scripts
           npm run build
-      - run: node --test verify.mjs
       - name: Pack immutable release descriptors
-        run: |
-          mkdir dist
-          for file in packages/*.fcp.json; do
-            name=$(basename "$file" .fcp.json)
-            node .sdk/bin/flippercast.js pack "$file" "dist/$name"
-            cmp "$file" "dist/$name/$(basename "$file")"
-          done
-          cp LICENSE sdk.lock dist/
-          git rev-parse HEAD > dist/apps.commit
-          cd dist
-          sha256sum */*.json LICENSE sdk.lock apps.commit | tee SHA256SUMS
+        run: sh pack.sh dist
+      - name: Verify the upload against a second build and run failure tests
+        run: node --test verify.mjs
+        env:
+          REFERENCE_DIST: dist
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: reference-apps-${{ github.sha }}
