@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.workshop.pixel",
+    "version": "1.0.0",
+    "name": "Pocket Pixels",
+    "description": "Draw an 8 x 8 sprite with the D-pad. Copy its hex rows into your own projects.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "media",
+    "artwork": {
+      "glyph": "8X8",
+      "color": "#454192"
+    },
+    "entry": "main",
+    "runtime": "^1.1.0",
+    "sdk": "^1.1.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": []
+  },
+  "main": {
+    "type": "workshop",
+    "activity": "pixel"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.workshop.score",
+    "version": "1.0.0",
+    "name": "Sofa Scores",
+    "description": "Keep score for two to four teams. Pick a target and undo accidental points without interrupting play.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "tools",
+    "artwork": {
+      "glyph": "PTS",
+      "color": "#275284"
+    },
+    "entry": "main",
+    "runtime": "^1.1.0",
+    "sdk": "^1.1.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": []
+  },
+  "main": {
+    "type": "workshop",
+    "activity": "score"
+  }
+}

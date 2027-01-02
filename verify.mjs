@@ -45,7 +45,7 @@ function readFile(path, limit = Infinity) {
   return readFileSync(path);
 }
 
-test('only the four reference packages and the pinned SDK', () => {
+test('four original reference packages and the pinned SDK', () => {
   checkDirectory('packages', ids.map(id => id + '.fcp.json'));
   assert.deepEqual(readFile('sdk.lock'), commit('.sdk'));
 });
@@ -104,9 +104,43 @@ for (const [id, {permission, view, sha256}] of Object.entries(packages)) {
   });
 }
 
+// The original index pins release order, metadata and the digest of each package.
+const workshopDigest = '45a835771a275c38ee1b30c63d0a222a88d3681a9ac4a904decf83315dc4d2c8';
+const workshop = parse('catalog', readFile('workshop/catalog.json', limits.catalog));
+const workshopFiles = ['catalog.json', ...workshop.releases.map(release => release.path)];
+
+test('Workshop is a standalone, permission-free snapshot of 16 built-in activities', async () => {
+  checkDirectory('workshop', workshopFiles);
+  assert.equal(digest(readFile('workshop/catalog.json', limits.catalog)), workshopDigest);
+  assert.equal(workshop.id, 'io.github.gl0wa.workshop');
+  assert.equal(workshop.source, 'https://github.com/gl0wa/flippercast-apps');
+  assert.equal(workshop.publisher, 'gl0wa');
+  assert.equal(workshop.releases.length, 16);
+  for (const release of workshop.releases) {
+    const bytes = readFile(join('workshop', release.path), limits.package);
+    const {manifest, main} = await verifyPackage(bytes, release);
+    assert.deepEqual(await makeRelease(bytes, release.path), release);
+    assert.equal(main.type, 'workshop');
+    assert.equal(release.path, main.activity + '.fcp.json');
+    assert.equal(manifest.id, workshop.id + '.' + main.activity);
+    assert.equal(manifest.version, '1.0.0');
+    assert.equal(manifest.author, workshop.publisher);
+    assert.equal(manifest.source, workshop.source);
+    assert.equal(manifest.license, 'MIT');
+    assert.deepEqual(manifest.permissions, []);
+    for (const mode of ['local', 'hybrid']) {
+      const caps = {...host, mode, permissions: [], sdk: '1.1.0', runtime: '1.1.0'};
+      assert.deepEqual(compatibility(manifest, caps), []);
+      for (const key of ['sdk', 'runtime']) {
+        assert.deepEqual(compatibility(manifest, {...caps, [key]: '1.0.0'}), [key + ' requires ^1.1.0']);
+      }
+    }
+  }
+});
+
 // Validate the actual CLI output, including files outside the SDK's package contract.
 async function checkArtifact(dir) {
-  checkDirectory(dir, [...ids, 'LICENSE', 'sdk.lock', 'apps.commit', 'SHA256SUMS']);
+  checkDirectory(dir, [...ids, 'workshop', 'LICENSE', 'sdk.lock', 'apps.commit', 'SHA256SUMS']);
   const sums = new Map();
   function read(path, limit) {
     const bytes = readFile(join(dir, path), limit);
@@ -123,6 +157,12 @@ async function checkArtifact(dir) {
     assert.equal(release.path, name, 'Wrong release path: ' + id);
     await verifyPackage(bytes, release);
     assert.deepEqual(release, await makeRelease(bytes, name));
+  }
+  checkDirectory(join(dir, 'workshop'), workshopFiles);
+  for (const file of workshopFiles) {
+    const path = 'workshop/' + file;
+    const limit = file === 'catalog.json' ? limits.catalog : limits.package;
+    assert.deepEqual(read(path, limit), readFile(path, limit), 'Changed Workshop file: ' + file);
   }
   // Match the C-locale glob order in pack.sh, then the three provenance files.
   const paths = [...sums.keys()].sort().concat('LICENSE', 'sdk.lock', 'apps.commit');
@@ -157,6 +197,8 @@ test('reproducible CLI assembly and artifact integrity', async t => {
 
   const mutations = [
     ['extra file', dir => writeFileSync(join(dir, 'player/extra'), ''), /Unexpected contents/],
+    ...['relay.fcp.json', 'catalog.json'].map(file =>
+      ['changed Workshop ' + file, dir => writeFileSync(join(dir, 'workshop', file), '{}'), /Changed Workshop/]),
     ['missing file', dir => rmSync(join(dir, 'controller/release.json')), /Unexpected contents/],
     ['symlink', dir => {
       const file = join(dir, 'signal/signal.fcp.json');

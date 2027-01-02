@@ -10,6 +10,8 @@ for file in packages/*.fcp.json; do
   node .sdk/bin/flippercast.js pack "$file" "$out/$name"
   cmp "$file" "$out/$name/$(basename "$file")"
 done
+# Keep the independent Workshop index and its referenced siblings together.
+node .sdk/bin/flippercast.js import workshop/catalog.json "$out/workshop"
 cp LICENSE sdk.lock "$out/"
 git rev-parse HEAD > "$out/apps.commit"
 cd "$out"

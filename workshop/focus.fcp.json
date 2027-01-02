@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.workshop.focus",
+    "version": "1.0.0",
+    "name": "Desk Pet",
+    "description": "Set a focus timer and take a break with a tiny companion. Keep the app open to finish a session.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "tools",
+    "artwork": {
+      "glyph": "PET",
+      "color": "#9b492f"
+    },
+    "entry": "main",
+    "runtime": "^1.1.0",
+    "sdk": "^1.1.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": []
+  },
+  "main": {
+    "type": "workshop",
+    "activity": "focus"
+  }
+}

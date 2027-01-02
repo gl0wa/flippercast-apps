@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.workshop.led",
+    "version": "1.0.0",
+    "name": "LED Lab",
+    "description": "Pick a supply, LED voltage and target current. Compare the calculated resistor with a standard E12 value.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "tools",
+    "artwork": {
+      "glyph": "LED",
+      "color": "#583283"
+    },
+    "entry": "main",
+    "runtime": "^1.1.0",
+    "sdk": "^1.1.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": []
+  },
+  "main": {
+    "type": "workshop",
+    "activity": "led"
+  }
+}
