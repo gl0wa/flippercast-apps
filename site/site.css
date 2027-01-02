@@ -51,8 +51,30 @@ dialog p { max-width:none; text-align:center }
   .controls button { padding:9px 12px }
   .controls { gap:6px }
 }
-@media(max-height:540px) and (orientation:landscape) {
-  dialog { max-height:98vh }
-  canvas { max-width:calc((98vh - 135px) * 2.478); margin:4px auto }
+
+html.playing { overflow:hidden }
+.rotate { display:none }
+.controls button { min-width:46px; min-height:46px }
+.controls button:active { background:#9fe8d7; color:#0a121b }
+@media (max-width:640px) and (orientation:portrait) {
+  .keyboard { display:none }
+  .rotate { display:inline }
+  .controls {
+    display:grid; grid-template-columns:repeat(3,clamp(50px,16vw,70px));
+    grid-template-areas:". up ." "left ok right" ". down ."; gap:8px;
+  }
+  .controls button { aspect-ratio:1; font-size:22px; padding:0 }
+  [data-key=up] { grid-area:up }
+  [data-key=left] { grid-area:left }
+  [data-key=right] { grid-area:right }
+  [data-key=down] { grid-area:down }
+  [data-key=ok] { grid-area:ok }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  dialog { max-height:98vh; padding:6px }
+  .bar, .controls { gap:8px }
+  #close { padding:8px 14px; min-height:44px }
+  canvas { max-width:calc((98vh - 120px) * 2.477); margin:5px auto }
+  .controls button { padding:6px 16px }
   dialog p { display:none }
 }
