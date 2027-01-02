@@ -13,6 +13,12 @@ The JSON selects a built-in view. The [receiver](https://github.com/gl0wa/flippe
 
 ## Workshop
 
+[Play all 16 apps](https://gl0wa.github.io/flippercast-apps/) · [Add the catalogue](https://gl0wa.github.io/flippercast-apps/workshop/catalog.json) · [QR image](https://gl0wa.github.io/flippercast-apps/catalog-qr.png) · [Test record](site/TESTS.md)
+
+Open an app on the website with your keyboard or the on-screen buttons. Closing a preview resets its state. The browser uses the same pinned renderer as the TV. No TV, account or board is needed for this preview. GitHub Pages serves the files and may log requests.
+
+On Cast, open **Discover** and press OK on **All sources** until **FlipperCast Workshop** appears. The TV already includes the same releases. No download is needed during a session. In a compatible phone companion choose **Catalogues → + Add**, paste the JSON link or import the QR image, allow web import and review the publisher before approving.
+
 [Workshop](workshop/) is a self-contained snapshot for trying the remote and screen without hardware permissions. Keep [catalog.json](workshop/catalog.json) and its 16 sibling packages together. Open [Glow Grid](workshop/relay.fcp.json) in the SDK simulator, then press **OK**, **Right**, **Right**, **OK** to light the first lamp.
 
 | Category | Activities |
