@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>FlipperCast Workshop · 16 apps to try</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="workshop.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+<header><strong><span>◩</span> FlipperCast</strong><a href="https://github.com/gl0wa/flippercast-apps">Source ↗</a></header>
+<main>
+  <section class="intro">
+    <div><small>APP CATALOGUE &nbsp; / &nbsp; gl0wa</small><h1>Workshop</h1>
+      <p>16 pocket-sized apps for the big screen. Try one here with your keyboard or the on-screen buttons.</p>
+      <p class="hint">Already casting? Open Discover on your TV and choose FlipperCast Workshop under All sources.</p>
+    </div>
+    <aside><img src="catalog-qr.png" width="116" height="116" alt="Workshop catalogue QR code">
+      <div><h2>Add this catalogue</h2><p>In Catalogues, choose + Add. Paste the link or import the QR image. Allow web import, then review and approve.</p>
+        <button id="copy">Copy link</button> <a href="workshop/catalog.json">Open JSON</a>
+        <output id="result" aria-live="polite"></output>
+      </div>
+    </aside>
+  </section>
+  <nav aria-label="Filter by category">
+    <button aria-pressed="true" data-filter="all">All 16</button>
+    <button aria-pressed="false" data-filter="games">Games</button>
+    <button aria-pressed="false" data-filter="tools">Tools</button>
+    <button aria-pressed="false" data-filter="education">Education</button>
+    <button aria-pressed="false" data-filter="media">Media</button>
+  </nav>
+  <noscript>Enable JavaScript to play. The JSON packages below also work with the FlipperCast 1.1 runtime.</noscript>
+  <section id="apps" aria-label="Workshop apps"><!-- apps --></section>
+  <footer>FlipperCast SDK &amp; runtime 1.1 · No device permissions · <a href="LICENSE.txt">MIT licence</a></footer>
+</main>
+<dialog aria-labelledby="title">
+  <div class="bar"><h2 id="title"></h2><button id="close">Close ×</button></div>
+  <canvas aria-labelledby="title"></canvas>
+  <div class="controls">
+    <button data-key="left" aria-label="Left">←</button><button data-key="up" aria-label="Up">↑</button>
+    <button data-key="down" aria-label="Down">↓</button><button data-key="right" aria-label="Right">→</button>
+    <button data-key="ok" autofocus>OK</button>
+  </div>
+  <p>Arrows to move · Enter for OK · Esc to close. Closing resets this app.</p>
+</dialog>
+</body>
+</html>
