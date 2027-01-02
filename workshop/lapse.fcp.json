@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0.0",
+  "manifest": {
+    "schemaVersion": "1.0.0",
+    "id": "io.github.gl0wa.workshop.lapse",
+    "version": "1.0.0",
+    "name": "Time Fold",
+    "description": "Plan a time-lapse before a shoot. Compare frame counts, storage and final clip length. No camera connection needed.",
+    "author": "gl0wa",
+    "source": "https://github.com/gl0wa/flippercast-apps",
+    "license": "MIT",
+    "category": "media",
+    "artwork": {
+      "glyph": "FPS",
+      "color": "#773e7e"
+    },
+    "entry": "main",
+    "runtime": "^1.1.0",
+    "sdk": "^1.1.0",
+    "boards": [
+      "any"
+    ],
+    "modes": [
+      "local",
+      "hybrid"
+    ],
+    "permissions": []
+  },
+  "main": {
+    "type": "workshop",
+    "activity": "lapse"
+  }
+}

@@ -1,6 +1,6 @@
 # FlipperCast reference apps
 
-Four declarative [SDK v1](https://github.com/gl0wa/flippercast-sdk) packages for [FlipperCast](https://github.com/gl0wa/flippercast). Import a file from [packages](packages/) into a compatible host or use the [official catalog](https://github.com/gl0wa/flippercast-catalog). Inspect the requested permission before approval. Both local and hybrid use identical bytes.
+Four hardware reference apps and [16 Workshop activities](#workshop) use declarative [SDK v1](https://github.com/gl0wa/flippercast-sdk) packages for [FlipperCast](https://github.com/gl0wa/flippercast). Import a file from [packages](packages/) into a compatible host or use the [official catalog](https://github.com/gl0wa/flippercast-catalog). Inspect the requested permission before approval. Both local and hybrid use identical bytes.
 
 | Package | Host capability | What to check on a receiver |
 | --- | --- | --- |
@@ -11,6 +11,19 @@ Four declarative [SDK v1](https://github.com/gl0wa/flippercast-sdk) packages for
 
 The JSON selects a built-in view. The [receiver](https://github.com/gl0wa/flippercast-receiver) renders it and the core owns drivers and consent. Hosts should disable unavailable capabilities, limit radio history to anonymous aggregates in memory, collect no payloads, and stream approved SD media locally. Never send file names, measurements or input off LAN. The packages contain no media, code, telemetry, executable dependencies or network requests. Hybrid Cast relies on Google's proprietary services. Local snapshots need no external host.
 
+## Workshop
+
+[Workshop](workshop/) is a self-contained snapshot for trying the remote and screen without hardware permissions. Keep [catalog.json](workshop/catalog.json) and its 16 sibling packages together. Open [Glow Grid](workshop/relay.fcp.json) in the SDK simulator, then press **OK**, **Right**, **Right**, **OK** to light the first lamp.
+
+| Category | Activities |
+| --- | --- |
+| Games | Glow Grid, Crate Shift, Turf Duel, Soft Landing |
+| Tools | Band Buddy, Desk Pet, LED Lab, Sofa Scores, Byte Flip |
+| Education | Dot Dash, Wave Ruler, UART Scope, Gate Garden |
+| Media | Pocket Pixels, Screen Check, Time Fold |
+
+These are gl0wa’s original MIT-licensed Workshop 1.0.0 releases. The independent index `io.github.gl0wa.workshop` embeds the release descriptors and identifies this repository as their source. Each package selects a built-in activity by ID. The host supplies the renderer and keeps progress only for the current session. Both modes require SDK and runtime `^1.1.0`. The JSON envelope stays at `1.0.0`. Review the source before trusting a snapshot. Checksums only establish consistency.
+
 ## Reproduce the CI checks
 
 Run from the repository root with Node 24, Git, a POSIX shell and `sha256sum`. The SDK commit in `sdk.lock` supplies its own npm lockfile. With a built checkout the tests run offline.
@@ -19,6 +32,7 @@ Run from the repository root with Node 24, Git, a POSIX shell and `sha256sum`. T
 git clone https://github.com/gl0wa/flippercast-sdk .sdk
 git -C .sdk checkout --detach "$(cat sdk.lock)"
 (cd .sdk && npm ci --ignore-scripts && npm run build)
+node .sdk/bin/flippercast.js verify workshop/catalog.json
 node --test verify.mjs
 ```
 
@@ -30,7 +44,7 @@ REFERENCE_DIST=dist node --test verify.mjs
 (cd dist && sha256sum -c SHA256SUMS)
 ```
 
-The tests pin the v1.0.0 package digests and check the SDK schema, dispatch, both modes, permission denial and incompatible hosts. They verify the exact artifact contents, including release descriptors, SHA-256 sums, the app and SDK commits and the MIT license. Failure cases use copies or in-memory changes so the upload stays intact.
+The artifact includes the four individual releases and a separate `workshop/` snapshot. The tests pin the Workshop index and v1.0.0 package digests and check the SDK schema, dispatch, both modes, permission denial and incompatible hosts. They verify the exact artifact contents, including release descriptors, SHA-256 sums, the app and SDK commits and the MIT license. Failure cases use copies or in-memory changes so the upload stays intact.
 
 These tests establish package compatibility only. Hardware, TV keys, live sampling, playback throughput and real controller pairing need separate physical tests.
 
