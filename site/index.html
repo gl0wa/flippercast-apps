@@ -17,7 +17,7 @@
   <section class="intro">
     <div><small>APP CATALOGUE &nbsp; / &nbsp; gl0wa</small><h1>Workshop</h1>
       <p>16 pocket-sized apps for the big screen. Try one here with your keyboard or the on-screen buttons.</p>
-      <p class="hint">Already casting? Open Discover on your TV and choose FlipperCast Workshop under All sources.</p>
+      <p class="hint">Already casting? In Discover, press OK on All sources until FlipperCast Workshop appears. Press Down to browse.</p>
     </div>
     <aside><img src="catalog-qr.png" width="116" height="116" alt="Workshop catalogue QR code">
       <div><h2>Add this catalogue</h2><p>In Catalogues, choose + Add. Paste the link or import the QR image. Allow web import, then review and approve.</p>
@@ -40,12 +40,12 @@
 <dialog aria-labelledby="title">
   <div class="bar"><h2 id="title"></h2><button id="close">Close ×</button></div>
   <canvas aria-labelledby="title"></canvas>
-  <div class="controls">
+  <div class="controls" role="group" aria-label="App controls">
     <button data-key="left" aria-label="Left">←</button><button data-key="up" aria-label="Up">↑</button>
     <button data-key="down" aria-label="Down">↓</button><button data-key="right" aria-label="Right">→</button>
     <button data-key="ok" autofocus>OK</button>
   </div>
-  <p>Arrows to move · Enter for OK · Esc to close. Closing resets this app.</p>
+  <p><span class="keyboard">Arrows to move · Enter for OK · Esc to close. </span><span class="rotate">Turn your phone sideways for a larger view. </span>Closing resets this app.</p>
 </dialog>
 </body>
 </html>

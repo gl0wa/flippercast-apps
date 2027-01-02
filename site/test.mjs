@@ -75,6 +75,24 @@ test('public catalogue, QR, filters and all interactive previews',async t => {
   const before = await frame();
   await page.locator('[data-key="ok"]').click();
   assert.ok(before !== await frame());
+  await page.locator('[data-key="right"]').click();
+  assert.equal(await page.evaluate(() => document.activeElement.dataset.key),'ok');
+  const moved = await frame();
+  await page.keyboard.press('Enter');
+  assert.notEqual(moved, await frame());
+  for (const [width,height] of [[320,568],[412,892],[568,320],[844,390],[915,412]]) {
+    await page.setViewportSize({width,height});
+    assert.ok(await page.locator('dialog').evaluate(dialog => {
+      const area = dialog.getBoundingClientRect();
+      return area.top >= 0 && area.bottom <= innerHeight && dialog.scrollHeight <= dialog.clientHeight &&
+        [...dialog.querySelectorAll('button,canvas')].every(node => {
+          const r = node.getBoundingClientRect();
+          return r.top >= area.top && r.bottom <= area.bottom && r.left >= 0 && r.right <= innerWidth &&
+            r.width >= 44 && r.height >= 44;
+        });
+    }), 'all controls visible at '+width+'×'+height);
+  }
   await page.locator('#close').click();
+  await page.waitForFunction(() => !document.documentElement.classList.contains('playing'));
   assert.deepEqual(errors,[]);
 });

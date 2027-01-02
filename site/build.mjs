@@ -7,7 +7,7 @@ import {parse, verifyPackage} from '../.sdk/dist/sdk.js';
 // Only the pinned receiver supplies code. Catalogue text is escaped at build time.
 const renderer = read(join(process.argv[2] || '.receiver','web/tv/workshop.js'));
 assert.equal(createHash('sha256').update(renderer).digest('hex'),
-  'cadf2b35fa0a569d3999c17e2b4b483ff5878f7bf84543d2db80300dd112d4ef');
+  '6cde21c6625c7a45f038d535be3b4eab6669f84a0ee99362cec2cd10e5e1357c');
 const source = process.argv[3] || 'dist/workshop';
 const raw = read(join(source,'catalog.json'));
 const catalog = parse('catalog',raw);

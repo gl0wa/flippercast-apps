@@ -12,24 +12,31 @@ for (const button of document.querySelectorAll('.launch')) {
   icon.innerHTML = '<svg viewBox="0 0 240 186">' + art.svg + '</svg>';
   button.onclick = () => {
     dialog.querySelector('h2').textContent = button.querySelector('.name').textContent;
+    document.documentElement.classList.add('playing');
     dialog.showModal();
     active = Workshop.mount(canvas,id);
   };
 }
 dialog.querySelector('#close').onclick = () => dialog.close();
 dialog.onclose = () => {
+  if (dialog.open) return;
+  document.documentElement.classList.remove('playing');
   active?.close();
   active = undefined;
 };
 for (const button of dialog.querySelectorAll('[data-key]')) {
-  button.onclick = () => active.input(button.dataset.key);
+  button.onclick = () => {
+    active.input(button.dataset.key);
+    // When switching from touch to the keyboard, Enter always means OK.
+    dialog.querySelector('[data-key="ok"]').focus({preventScroll:true});
+  };
 }
 dialog.onkeydown = event => {
   const key = {ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[event.key];
   if (key) {
     event.preventDefault();
     active.input(key);
-    dialog.querySelector('[data-key="ok"]').focus();
+    dialog.querySelector('[data-key="ok"]').focus({preventScroll:true});
   }
 };
 const filters = document.querySelectorAll('[data-filter]');
